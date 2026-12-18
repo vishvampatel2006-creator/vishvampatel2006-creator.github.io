@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vishva Patel | CSE (AIML &amp; Data Science)</title>
+  <meta name="description" content="Portfolio of Vishva Patel — B.Tech CSE (AIML & Data Science) undergraduate at GSFC University, Vadodara." />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: { void: '#020617' },
+          animation: {
+            'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'float': 'float 6s ease-in-out infinite',
+            'blink': 'blink 1s step-end infinite',
+          },
+          keyframes: {
+            float: { '0%, 100%': { transform: 'translateY(0px)' }, '50%': { transform: 'translateY(-10px)' } },
+            blink: { '0%, 100%': { opacity: '1' }, '50%': { opacity: '0' } }
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root { --bg-void: #020617; --accent-indigo: #6366f1; --accent-cyan: #22d3ee; }
+    body { background-color: var(--bg-void); color: #f1f5f9; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #020617; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #4f46e5; }
+
+    .cyber-grid {
+      background-size: 44px 44px;
+      background-image:
+        linear-gradient(to right, rgba(99, 102, 241, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(99, 102, 241, 0.06) 1px, transparent 1px);
+    }
+
+    .spotlight-card {
+      position: relative; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(51, 65, 85, 0.65);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+      overflow: hidden;
+    }
+    .spotlight-card::before {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px;
+      background: radial-gradient(500px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(99, 102, 241, 0.45), rgba(34, 211, 238, 0.15) 40%, transparent 80%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; opacity: 0; transition: opacity 0.35s ease;
+    }
+    .spotlight-card:hover::before { opacity: 1; }
+    .spotlight-card:hover { border-color: rgba(99, 102, 241, 0.5); box-shadow: 0 12px 35px -10px rgba(79, 70, 229, 0.22); }
+
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #818cf8 0%, #38bdf8 50%, #c084fc 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-size: 200% auto; animation: gradientShift 5s ease infinite;
+    }
+    @keyframes gradientShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+    .nav-link.active { color: #818cf8; }
+    .nav-link::after { content: ''; display: block; width: 0; height: 2px; background: linear-gradient(90deg, #6366f1, #22d3ee); transition: width 0.25s ease; border-radius: 999px; margin-top: 2px; }
+    .nav-link.active::after, .nav-link:hover::after { width: 100%; }
+
+    .skill-item { position: relative; overflow: visible; opacity: 0; transform: translateY(var(--drop-start-y, -170px)) rotate(var(--drop-tilt, -3deg)) scale(0.88); transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+    .skill-item.hidden-item { display: none; }
+    .skill-item.rain-drop-in { animation: skillRainFallBox var(--drop-duration, 1.32s) cubic-bezier(0.32, 0.04, 0.58, 1) var(--seq-delay, 0s) forwards; }
+    @keyframes skillRainFallBox {
+      0% { opacity: 0; transform: translateY(var(--drop-start-y, -170px)) rotate(var(--drop-tilt, -3deg)) scale(0.86, 1.08); }
+      58% { opacity: 1; transform: translateY(10px) rotate(calc(var(--drop-tilt, -3deg) * -0.35)) scale(1.04, 0.94); }
+      76% { opacity: 1; transform: translateY(-6px) rotate(0deg) scale(0.985, 1.02); }
+      90% { opacity: 1; transform: translateY(2px) rotate(0deg) scale(1.008, 0.992); }
+      100% { opacity: 1; transform: translateY(0px) rotate(0deg) scale(1, 1); }
+    }
+    .skill-water-ripple { position: absolute; inset: -2px; border-radius: inherit; border: 1.5px solid rgba(56, 189, 248, 0.65); pointer-events: none; opacity: 0; }
+    .skill-item.rain-drop-in .skill-water-ripple { animation: skillWaterImpact 0.95s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--seq-delay, 0s) + (var(--drop-duration, 1.32s) * 0.56)) forwards; }
+    @keyframes skillWaterImpact { 0% { opacity: 0.85; transform: scale(0.95); } 100% { opacity: 0; transform: scale(1.12, 1.18); } }
+    .skill-rain-tail { position: absolute; left: 50%; bottom: calc(100% - 2px); width: 2.5px; height: 54px; transform: translateX(-50%) scaleY(0); transform-origin: bottom center; background: linear-gradient(to top, rgba(56, 189, 248, 0.85), rgba(129, 140, 248, 0.25), transparent); pointer-events: none; opacity: 0; }
+    .skill-item.rain-drop-in .skill-rain-tail { animation: skillRainTailFall calc(var(--drop-duration, 1.32s) * 0.62) ease-in var(--seq-delay, 0s) forwards; }
+    @keyframes skillRainTailFall { 0% { opacity: 0.95; transform: translateX(-50%) scaleY(1.25); } 85% { opacity: 0.7; transform: translateX(-50%) scaleY(0.8); } 100% { opacity: 0; transform: translateX(-50%) scaleY(0); } }
+
+    .hero-portrait-cutout {
+      -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 14%, #000 96%, transparent 100%);
+      mask-image: linear-gradient(to top, transparent 0%, #000 14%, #000 96%, transparent 100%);
+      filter: drop-shadow(0 26px 55px rgba(2, 6, 23, 0.95));
+      will-change: opacity;
+      transition: opacity 0.16s ease-out;
+    }
+    #hero-mood-stack {
+      transform-origin: bottom center;
+      will-change: transform;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: portraitBreathe 5.5s ease-in-out infinite;
+    }
+    @keyframes portraitBreathe {
+      0%, 100% { filter: drop-shadow(0 26px 55px rgba(2, 6, 23, 0.95)) brightness(1); }
+      50% { filter: drop-shadow(0 30px 65px rgba(56, 189, 248, 0.22)) brightness(1.03); }
+    }
+
+    .hero-backdrop-name {
+      position: absolute; top: 4%; left: 50%; transform: translateX(-50%); white-space: nowrap;
+      font-weight: 900; letter-spacing: -0.055em; line-height: 0.88; text-transform: uppercase;
+      pointer-events: none; user-select: none; will-change: transform; transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .flip-scene { perspective: 1200px; }
+    .flip-card-inner { position: relative; transform-style: preserve-3d; transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+    .flip-card-inner.is-flipped { transform: rotateY(180deg); }
+    .flip-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .flip-face-back { position: absolute; inset: 0; transform: rotateY(180deg); }
+
+    /* Certifications Wheel */
+    #certifications { --cert-accent: #38bdf8; --cert-glow: rgba(56, 189, 248, 0.24); --cert-soft: rgba(56, 189, 248, 0.12); border-top: 1px solid rgba(30, 41, 59, 0.7); background: radial-gradient(circle at 20% 50%, var(--cert-glow), transparent 45%), #020617; }
+    .cert-sticky-stage { max-width: 72rem; margin: 0 auto; padding: 5rem 1.5rem; }
+    .cert-header { display: flex; flex-direction: column; gap: 1.5rem; justify-content: space-between; margin-bottom: 3rem; }
+    @media (min-width: 1024px) { .cert-header { flex-direction: row; align-items: flex-end; } }
+    .cert-eyebrow { display: inline-flex; align-items: center; gap: 0.5rem; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--cert-accent); margin-bottom: 0.5rem; }
+    .cert-eyebrow .dot { width: 0.5rem; height: 0.5rem; border-radius: 9999px; background-color: var(--cert-accent); }
+    .cert-title { font-size: 1.875rem; font-weight: 700; color: #fff; }
+    .cert-subtitle { margin-top: 0.5rem; max-width: 36rem; font-size: 0.875rem; color: #94a3b8; }
+    .category-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .cat-btn { padding: 0.5rem 0.875rem; border-radius: 0.75rem; font-size: 0.75rem; font-weight: 600; color: #cbd5e1; background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(51, 65, 85, 0.8); cursor: pointer; }
+    .cat-btn.active { background: var(--cert-soft); border-color: var(--cert-accent); color: #fff; }
+    .showcase-grid { display: grid; grid-template-columns: 1fr; gap: 2.5rem; align-items: center; }
+    @media (min-width: 1024px) { .showcase-grid { grid-template-columns: 1.1fr 0.9fr; gap: 3.5rem; } }
+    .wheel-wrapper { display: flex; flex-direction: column; align-items: center; }
+    .wheel-stage { position: relative; width: 300px; height: 300px; display: flex; align-items: center; justify-content: center; cursor: grab; user-select: none; touch-action: none; }
+    @media (min-width: 981px) { .wheel-stage { width: 390px; height: 390px; } }
+    .wheel-ring-outer { position: absolute; inset: 0; border-radius: 9999px; border: 1px dashed rgba(51, 65, 85, 0.7); pointer-events: none; }
+    .wheel-ring-track { position: absolute; inset: 38px; border-radius: 9999px; border: 1px solid var(--cert-soft); pointer-events: none; }
+    .wheel-pointer { position: absolute; right: -10px; top: 50%; transform: translateY(-50%); display: flex; align-items: center; z-index: 30; pointer-events: none; }
+    .wheel-pointer-line { width: 24px; height: 2px; background: linear-gradient(to right, transparent, var(--cert-accent)); }
+    .wheel-pointer-triangle { width: 0; height: 0; border-top: 7px solid transparent; border-bottom: 7px solid transparent; border-right: 10px solid var(--cert-accent); }
+    .wheel-rotor { position: relative; width: 100%; height: 100%; border-radius: 9999px; will-change: transform; }
+    .wheel-node { position: absolute; top: 50%; left: 50%; width: 112px; margin-left: -56px; margin-top: -28px; padding: 0.45rem 0.6rem; border-radius: 0.75rem; background: rgba(15, 23, 42, 0.92); border: 1px solid rgba(51, 65, 85, 0.85); text-align: left; display: flex; flex-direction: column; cursor: pointer; }
+    .wheel-node.is-active { border-color: var(--cert-accent); box-shadow: 0 0 24px -4px var(--cert-glow); z-index: 25; }
+    .node-index { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; font-weight: 700; color: var(--cert-accent); }
+    .node-title { font-size: 0.68rem; font-weight: 600; color: #f8fafc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .node-issuer { font-size: 0.58rem; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .wheel-hub { position: absolute; width: 112px; height: 112px; border-radius: 9999px; background: rgba(15, 23, 42, 0.95); border: 1px solid rgba(71, 85, 105, 0.85); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; z-index: 20; pointer-events: none; }
+    .hub-label { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; color: #94a3b8; }
+    .hub-counter { font-size: 1.5rem; font-weight: 800; color: #fff; }
+    .hub-counter span { font-size: 0.85rem; color: #64748b; }
+    .hub-cat { font-size: 0.6rem; font-weight: 600; color: var(--cert-accent); max-width: 90px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .wheel-controls { margin-top: 1.5rem; display: flex; align-items: center; gap: 0.75rem; }
+    .nav-btn { padding: 0.5rem 0.9rem; border-radius: 0.75rem; background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(51, 65, 85, 0.85); color: #e2e8f0; font-size: 0.75rem; font-weight: 600; cursor: pointer; }
+    .scroll-hint { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: #64748b; padding: 0.45rem 0.75rem; border-radius: 0.75rem; border: 1px solid rgba(30, 41, 59, 0.8); }
+    .credential-card { background: rgba(15, 23, 42, 0.78); border: 1px solid rgba(51, 65, 85, 0.8); border-radius: 1.25rem; padding: 1.75rem; }
+    .card-top-meta { display: flex; justify-content: space-between; margin-bottom: 1rem; }
+    .badge-category { font-size: 0.75rem; font-weight: 600; padding: 0.3rem 0.75rem; border-radius: 9999px; background: var(--cert-soft); border: 1px solid var(--cert-accent); color: var(--cert-accent); }
+    .cert-card-title { font-size: 1.375rem; font-weight: 700; color: #fff; margin-bottom: 1.25rem; }
+    .meta-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; padding: 0.9rem 1rem; border-radius: 0.875rem; background: rgba(2, 6, 23, 0.65); border: 1px solid rgba(30, 41, 59, 0.9); margin-bottom: 1rem; }
+    .meta-item-label { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; color: #64748b; }
+    .meta-item-value { font-size: 0.875rem; font-weight: 600; color: #f1f5f9; }
+    .credential-id-box { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.85rem 1rem; border-radius: 0.875rem; background: rgba(2, 6, 23, 0.8); border: 1px solid rgba(30, 41, 59, 0.9); margin-bottom: 1.25rem; }
+    .id-label { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; color: #64748b; }
+    .id-code { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: #e2e8f0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .copy-btn { padding: 0.45rem 0.8rem; border-radius: 0.6rem; background: rgba(30, 41, 59, 0.9); border: 1px solid rgba(71, 85, 105, 0.8); color: #f1f5f9; font-size: 0.75rem; font-weight: 600; cursor: pointer; }
+    .verify-cta { width: 100%; display: inline-flex; align-items: center; justify-content: center; padding: 0.8rem 1.25rem; border-radius: 0.875rem; background: linear-gradient(135deg, #4f46e5, #06b6d4); color: #fff; font-size: 0.85rem; font-weight: 700; text-decoration: none; margin-bottom: 1.25rem; }
+    .record-note { padding: 0.75rem 1rem; border-radius: 0.875rem; background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(51, 65, 85, 0.7); font-size: 0.78rem; color: #cbd5e1; margin-bottom: 1.25rem; }
+    .card-footer-index { display: flex; justify-content: space-between; padding-top: 1rem; border-top: 1px solid rgba(30, 41, 59, 0.85); font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: #64748b; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-float, .animate-blink, #hero-mood-stack, .gradient-text { animation: none !important; }
+      .skill-item.rain-drop-in { animation: none !important; opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-void text-slate-100 antialiased selection:bg-indigo-500/30 selection:text-indigo-200 overflow-x-hidden">
+
+  <div id="scroll-progress" class="fixed top-0 left-0 z-[60] h-[2px] w-0 bg-gradient-to-r from-indigo-500 via-cyan-400 to-purple-500"></div>
+
+  <header class="sticky top-0 z-50 border-b border-slate-800/70 bg-slate-950/75 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+      <a href="#top" class="flex items-center gap-2.5 text-white group">
+        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-500 font-mono text-sm font-extrabold text-white">VP</span>
+        <span class="text-base font-bold tracking-tight">Vishva<span class="text-indigo-400">.dev</span></span>
+      </a>
+      <nav class="hidden items-center gap-7 text-sm font-medium text-slate-300 md:flex">
+        <a href="#about" class="nav-link hover:text-white">About</a>
+        <a href="#skills" class="nav-link hover:text-white">Skills</a>
+        <a href="#projects" class="nav-link hover:text-white">Projects</a>
+        <a href="#certifications" class="nav-link hover:text-white">Certifications</a>
+        <a href="#contact" class="nav-link hover:text-white">Contact</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <a href="#contact" class="hidden sm:inline-flex items-center gap-2 rounded-xl border border-indigo-500/40 bg-indigo-500/10 px-4 py-2 text-xs font-semibold text-indigo-300">
+          <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span><span>Connect</span>
+        </a>
+        <button id="mobile-menu-btn" aria-label="Toggle Menu" class="rounded-xl border border-slate-800 bg-slate-900/90 p-2 text-slate-300 md:hidden">☰</button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden border-t border-slate-800/80 bg-slate-950/95 px-6 py-4 md:hidden">
+      <div class="flex flex-col gap-3 text-sm font-medium text-slate-300">
+        <a href="#about" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-slate-900">About</a>
+        <a href="#skills" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-slate-900">Skills</a>
+        <a href="#projects" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-slate-900">Projects</a>
+        <a href="#certifications" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-slate-900">Certifications</a>
+        <a href="#contact" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-slate-900">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="relative overflow-hidden cyber-grid border-b border-slate-800/60 min-h-[calc(100vh-73px)]">
+    <canvas id="neural-canvas" class="pointer-events-none absolute inset-0 z-0 h-full w-full"></canvas>
+
+    <div id="hero-backdrop-text-wrap" class="pointer-events-none absolute inset-0 z-[5] flex items-start justify-center overflow-hidden pt-12 sm:pt-14 lg:pt-16">
+      <div id="hero-backdrop-name" class="hero-backdrop-name text-[clamp(3.6rem,13.5vw,11.5rem)] text-white/[0.95]">
+        <span id="hero-typed-prefix"></span><span id="hero-typed-name" class="gradient-text"></span><span class="inline-block w-[0.06em] h-[0.82em] bg-cyan-400 align-middle ml-1.5 rounded-full animate-blink"></span>
+      </div>
+    </div>
+
+    <!-- 4-Expression Stacked Cutout Layer (Cursor blends Neutral, Happy, Excited, Sad) -->
+    <div id="hero-center-portrait-layer" class="pointer-events-none absolute inset-0 z-10 flex items-end justify-center overflow-hidden" style="perspective: 1200px;">
+      <div class="absolute bottom-8 h-72 w-72 sm:h-[26rem] sm:w-[26rem] rounded-full bg-gradient-to-tr from-indigo-500/25 via-cyan-400/18 to-purple-500/20 blur-3xl"></div>
+
+      <div id="hero-mood-stack" class="relative h-[72%] sm:h-[80%] w-[min(78vw,460px)]">
+        <canvas data-mood-canvas="neutral" class="hero-portrait-cutout absolute inset-0 h-full w-full object-contain object-bottom opacity-95"></canvas>
+        <canvas data-mood-canvas="happy"   class="hero-portrait-cutout absolute inset-0 h-full w-full object-contain object-bottom opacity-0"></canvas>
+        <canvas data-mood-canvas="excited" class="hero-portrait-cutout absolute inset-0 h-full w-full object-contain object-bottom opacity-0"></canvas>
+        <canvas data-mood-canvas="sad"     class="hero-portrait-cutout absolute inset-0 h-full w-full object-contain object-bottom opacity-0"></canvas>
+      </div>
+
+      <div class="hidden">
+        <img id="src-neutral" src="./1_2.png" data-fallback="./WhatsApp Image 2026-12-16 at 7.52.16 PM.jpeg" alt="Neutral" />
+        <img id="src-happy"   src="./2_2.png" data-fallback="./WhatsApp Image 2026-12-16 at 7.52.16 PM.jpeg" alt="Happy" />
+        <img id="src-excited" src="./3_2.png" data-fallback="./WhatsApp Image 2026-12-16 at 7.52.16 PM.jpeg" alt="Excited" />
+        <img id="src-sad"     src="./4_2.png" data-fallback="./WhatsApp Image 2026-12-16 at 7.52.16 PM.jpeg" alt="Sad" />
+      </div>
+    </div>
+
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 z-[15] h-28 bg-gradient-to-t from-void to-transparent"></div>
+
+    <div class="relative z-20 mx-auto max-w-6xl px-6 pt-56 sm:pt-72 lg:pt-80 pb-16 sm:pb-20">
+      <div class="grid items-end gap-12 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <div class="inline-flex items-center gap-2.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-medium text-emerald-300 backdrop-blur-md">
+              <span class="h-2 w-2 rounded-full bg-emerald-400"></span><span>Available for Internships &amp; Collabs</span>
+            </div>
+            <label for="hero-bg-photo-input" class="cursor-pointer inline-flex items-center gap-1.5 rounded-full border border-indigo-500/35 bg-slate-950/75 px-3 py-1.5 font-mono text-[11px] font-medium text-indigo-300 backdrop-blur-md">
+              <span>✦ Set Center Photo</span>
+            </label>
+            <input id="hero-bg-photo-input" type="file" accept="image/*" class="hidden" />
+          </div>
+
+          <div class="mt-3 flex flex-wrap items-center gap-2" role="group" aria-label="Portrait expressions">
+            <button type="button" data-mood="neutral" class="mood-btn rounded-lg border border-indigo-400/60 bg-indigo-500/20 px-3 py-1 font-mono text-xs text-white">Neutral</button>
+            <button type="button" data-mood="happy"   class="mood-btn rounded-lg border border-slate-700 bg-slate-900/80 px-3 py-1 font-mono text-xs text-slate-300">Happy</button>
+            <button type="button" data-mood="excited" class="mood-btn rounded-lg border border-slate-700 bg-slate-900/80 px-3 py-1 font-mono text-xs text-slate-300">Excited</button>
+            <button type="button" data-mood="sad"     class="mood-btn rounded-lg border border-slate-700 bg-slate-900/80 px-3 py-1 font-mono text-xs text-slate-300">Sad</button>
+            <span id="mood-mode-label" class="rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 font-mono text-xs text-cyan-300">Cursor Blend</span>
+          </div>
+
+          <p class="mt-4 font-mono text-xs uppercase tracking-widest text-indigo-400 sm:text-sm">Vadodara, Gujarat &bull; B.Tech CSE (AIML &amp; Data Science)</p>
+          <div class="mt-4 flex items-center gap-2 font-mono text-base text-cyan-300 sm:text-xl">
+            <span class="text-slate-400">&gt;</span><span id="typed-role" class="font-medium"></span><span class="inline-block h-5 w-0.5 bg-cyan-400 animate-blink"></span>
+          </div>
+          <p class="mt-4 max-w-xl rounded-2xl bg-slate-950/60 p-4 backdrop-blur-md border border-white/[0.06] text-sm leading-relaxed text-slate-200 sm:text-base">
+            2nd-year Computer Science undergraduate at <span class="font-medium text-white">GSFC University</span> specializing in Artificial Intelligence, Machine Learning, and Data Science.
+          </p>
+
+          <div class="mt-6 flex flex-wrap items-center gap-3.5">
+            <a href="https://github.com/vishvampatel2006-creator" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-slate-700/80 bg-slate-900/80 px-5 py-3 text-sm font-semibold text-slate-200">GitHub</a>
+            <a href="https://leetcode.com/u/Vishva0512/" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-slate-700/80 bg-slate-900/80 px-5 py-3 text-sm font-semibold text-slate-200">LeetCode</a>
+            <a href="https://www.linkedin.com/in/vishvapatel-cse" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-slate-700/80 bg-slate-900/80 px-5 py-3 text-sm font-semibold text-slate-200">LinkedIn</a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 animate-float">
+          <div id="hero-flip-card" role="button" tabindex="0" aria-pressed="false" class="flip-scene group cursor-pointer rounded-2xl">
+            <div id="hero-flip-inner" class="flip-card-inner">
+              <div class="flip-face spotlight-card rounded-2xl p-5 shadow-2xl">
+                <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                  <div class="flex items-center gap-1.5"><span class="h-3 w-3 rounded-full bg-rose-500/80"></span><span class="h-3 w-3 rounded-full bg-amber-500/80"></span><span class="h-3 w-3 rounded-full bg-emerald-500/80"></span></div>
+                  <span class="font-mono text-[11px] text-slate-400">vishva@gsfc-aiml:~</span>
+                </div>
+                <div class="mt-4 space-y-2 font-mono text-xs">
+                  <p class="text-slate-400"><span class="text-emerald-400">$</span> whoami</p>
+                  <p class="text-slate-200 pl-3">Vishva Patel — CSE (AIML &amp; DS)</p>
+                  <div class="rounded-lg bg-slate-950/80 p-3 text-slate-300 border border-slate-800/80">
+                    <p>{ "track": "AI, ML &amp; DS", "intern": "GUIITAR Council" }</p>
+                  </div>
+                </div>
+                <div class="mt-3 flex justify-between text-[11px] font-mono text-slate-400"><span>Tap to flip</span><span class="text-cyan-400">Flip ↻</span></div>
+              </div>
+              <div class="flip-face flip-face-back spotlight-card rounded-2xl p-4 shadow-2xl bg-slate-900/95">
+                <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+                  <span class="font-mono text-[11px] text-slate-200">profile.portrait</span>
+                  <label for="photo-upload-input" onclick="event.stopPropagation();" class="cursor-pointer rounded-md border border-slate-700 bg-slate-800 px-2 py-0.5 font-mono text-[10px]">Choose Photo</label>
+                  <input id="photo-upload-input" type="file" accept="image/*" class="hidden" onclick="event.stopPropagation();" />
+                </div>
+                <div class="my-2.5 h-56 w-full overflow-hidden rounded-xl border border-slate-700/80 bg-[#0d1117]">
+                  <img id="vishva-profile-img" src="./1_2.png" alt="Vishva Patel" class="h-full w-full object-cover object-top" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="relative z-10 border-b border-slate-800/70 bg-slate-900/40">
+    <div class="mx-auto max-w-6xl px-6 py-8 grid grid-cols-2 gap-6 sm:grid-cols-4">
+      <div class="reveal"><div class="font-mono text-2xl font-bold text-white"><span class="counter" data-target="100">0</span>+</div><p class="text-xs text-slate-400">Days Core CSE</p></div>
+      <div class="reveal"><div class="font-mono text-2xl font-bold text-white"><span class="counter" data-target="18">0</span>+</div><p class="text-xs text-slate-400">Certifications</p></div>
+      <div class="reveal"><div class="font-mono text-2xl font-bold text-white"><span class="counter" data-target="3">0</span>+</div><p class="text-xs text-slate-400">Projects</p></div>
+      <div class="reveal"><div class="font-mono text-2xl font-bold text-white"><span class="counter" data-target="2029">2025</span></div><p class="text-xs text-slate-400">Graduation</p></div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="relative z-10 py-20">
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="reveal"><span class="font-mono text-xs uppercase text-indigo-400">01 // Journey</span><h2 class="mt-2 text-3xl font-bold text-white">About &amp; Experience</h2></div>
+      <div class="mt-10 grid gap-6 md:grid-cols-2">
+        <div class="reveal spotlight-card rounded-2xl p-6"><h3 class="text-xl font-bold text-white">B.Tech CSE — GSFC University</h3><p class="mt-2 text-sm text-slate-300">Track 1: AI, ML &amp; Data Science (2025–2029).</p></div>
+        <div class="reveal spotlight-card rounded-2xl p-6"><h3 class="text-xl font-bold text-white">Winter Intern — GUIITAR Council</h3><p class="mt-2 text-sm text-slate-300">PropTech web builds &amp; startup incubation.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" class="relative z-10 border-t border-slate-800/70 bg-slate-900/30 py-20">
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="reveal flex flex-wrap items-end justify-between gap-4">
+        <div><span class="font-mono text-xs uppercase text-indigo-400">02 // Stack</span><h2 class="mt-2 text-3xl font-bold text-white">Technical Skills</h2></div>
+        <div class="flex flex-wrap gap-2" id="skill-filters">
+          <button data-filter="all" class="skill-tab active rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white">All</button>
+          <button data-filter="languages" class="skill-tab rounded-xl border border-slate-700 bg-slate-900 px-4 py-2 text-xs font-semibold text-slate-300">Languages</button>
+          <button data-filter="aiml" class="skill-tab rounded-xl border border-slate-700 bg-slate-900 px-4 py-2 text-xs font-semibold text-slate-300">Core &amp; AIML</button>
+          <button data-filter="tools" class="skill-tab rounded-xl border border-slate-700 bg-slate-900 px-4 py-2 text-xs font-semibold text-slate-300">Tools</button>
+          <button type="button" id="toggle-continuous-rain" class="rounded-xl border border-cyan-500/40 bg-cyan-500/10 px-4 py-2 font-mono text-xs text-cyan-300">☁ Rain: OFF</button>
+        </div>
+      </div>
+      <div id="skills-grid" class="reveal mt-10 grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-5">
+        <div data-category="languages" class="skill-item spotlight-card flex items-center gap-3 rounded-xl p-3.5"><span class="font-mono text-xs font-bold text-indigo-400">PY</span><span class="text-sm font-semibold">Python 3</span></div>
+        <div data-category="languages" class="skill-item spotlight-card flex items-center gap-3 rounded-xl p-3.5"><span class="font-mono text-xs font-bold text-indigo-400">JV</span><span class="text-sm font-semibold">Java</span></div>
+        <div data-category="languages" class="skill-item spotlight-card flex items-center gap-3 rounded-xl p-3.5"><span class="font-mono text-xs font-bold text-indigo-400">JS</span><span class="text-sm font-semibold">JavaScript</span></div>
+        <div data-category="aiml" class="skill-item spotlight-card flex items-center gap-3 rounded-xl p-3.5"><span class="font-mono text-xs font-bold text-cyan-400">DSA</span><span class="text-sm font-semibold">DSA</span></div>
+        <div data-category="aiml" class="skill-item spotlight-card flex items-center gap-3 rounded-xl p-3.5"><span class="font-mono text-xs font-bold text-cyan-400">AI</span><span class="text-sm font-semibold">Generative AI</span></div>
+        <div data-category="tools" class="skill-item spotlight-card flex items-center gap-3 rounded-xl p-3.5"><span class="font-mono text-xs font-bold text-emerald-400">GH</span><span class="text-sm font-semibold">GitHub</span></div>
+        <div data-category="tools" class="skill-item spotlight-card flex items-center gap-3 rounded-xl p-3.5"><span class="font-mono text-xs font-bold text-emerald-400">▲</span><span class="text-sm font-semibold">Vercel</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="relative z-10 border-t border-slate-800/70 py-20">
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="reveal"><span class="font-mono text-xs uppercase text-indigo-400">03 // Builds</span><h2 class="mt-2 text-3xl font-bold text-white">Featured Projects</h2></div>
+      <div class="mt-10 grid gap-6 md:grid-cols-3" id="projects-grid">
+        <article data-project-id="societa" class="project-card reveal spotlight-card cursor-pointer rounded-2xl p-6"><h3 class="text-xl font-bold text-white">Societa</h3><p class="mt-2 text-sm text-slate-400">Housing society ledger &amp; role-based access.</p></article>
+        <article data-project-id="courier" class="project-card reveal spotlight-card cursor-pointer rounded-2xl p-6"><h3 class="text-xl font-bold text-white">Courier Tracker</h3><p class="mt-2 text-sm text-slate-400">Java OOP console app with CSV storage.</p></article>
+        <article data-project-id="100days" class="project-card reveal spotlight-card cursor-pointer rounded-2xl p-6"><h3 class="text-xl font-bold text-white">100 Days of Core CSE</h3><p class="mt-2 text-sm text-slate-400">Daily DSA &amp; core logic on GitHub.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certifications -->
+  <section id="certifications" class="relative z-10">
+    <div class="cert-sticky-stage">
+      <header class="cert-header">
+        <div><div class="cert-eyebrow"><span class="dot"></span><span>Credentials</span></div><h2 class="cert-title">Certifications</h2></div>
+        <nav class="category-tabs" id="categoryTabs"></nav>
+      </header>
+      <div class="showcase-grid">
+        <div class="wheel-wrapper">
+          <div class="wheel-stage" id="wheelStage">
+            <div class="wheel-ring-outer"></div><div class="wheel-ring-track"></div>
+            <div class="wheel-pointer"><div class="wheel-pointer-line"></div><div class="wheel-pointer-triangle"></div></div>
+            <div class="wheel-rotor" id="wheelRotor"></div>
+            <div class="wheel-hub"><span class="hub-label">Active</span><div class="hub-counter" id="hubCounter">01<span>/04</span></div><span class="hub-cat" id="hubCategory">All</span></div>
+          </div>
+          <div class="wheel-controls">
+            <button type="button" class="nav-btn" id="prevBtn">← Prev</button>
+            <span class="scroll-hint">↕ Scroll or Drag</span>
+            <button type="button" class="nav-btn" id="nextBtn">Next →</button>
+          </div>
+        </div>
+        <article class="credential-card">
+          <div class="card-top-meta"><span class="badge-category" id="cardCategory">AI &amp; Data</span></div>
+          <h3 class="cert-card-title" id="cardTitle">Claude Code in Action</h3>
+          <div class="meta-grid">
+            <div><div class="meta-item-label">Issuer</div><div class="meta-item-value" id="cardIssuer">Claude Academy</div></div>
+            <div><div class="meta-item-label">Date</div><div class="meta-item-value" id="cardDate">Dec 2026</div></div>
+          </div>
+          <div class="credential-id-box">
+            <div class="min-w-0"><div class="id-label">Credential ID</div><div class="id-code" id="cardCredentialId">6a15ed5aa488cb4bdbd536f892ceff15</div></div>
+            <button type="button" class="copy-btn" id="copyIdBtn">Copy ID</button>
+          </div>
+          <div id="cardActions"></div>
+          <div class="card-footer-index"><span id="cardArchiveId">ARCHIVE // #01</span><span id="cardCategoryProgress">All (1/4)</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <footer id="contact" class="relative z-10 border-t border-slate-800/80 bg-slate-950 py-16">
+    <div class="mx-auto max-w-6xl px-6 flex flex-wrap items-center justify-between gap-4">
+      <p class="text-xs text-slate-500">&copy; 2026 Vishva Patel</p>
+      <a href="#top" class="rounded-lg border border-slate-800 bg-slate-900 px-3.5 py-2 font-mono text-xs text-slate-300">Back to Top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast" class="pointer-events-none fixed bottom-6 right-6 z-[80] translate-y-6 opacity-0 transition-all duration-300">
+    <div class="rounded-xl border border-indigo-500/40 bg-slate-900/95 px-4 py-3 text-sm text-white"><span id="toast-text"></span></div>
+  </div>
+
+  <script>
+    // Typing Role & Backdrop
+    const roles = ["AIML & Data Science Undergrad", "Winter Intern @ GUIITAR Council", "Core CSE & DSA Enthusiast"];
+    let rIdx = 0, cIdx = 0, del = false;
+    const typedEl = document.getElementById("typed-role");
+    (function typeLoop() {
+      const s = roles[rIdx];
+      typedEl.textContent = s.slice(0, del ? --cIdx : ++cIdx);
+      if (!del && cIdx === s.length) { del = true; return setTimeout(typeLoop, 1800); }
+      if (del && cIdx === 0) { del = false; rIdx = (rIdx + 1) % roles.length; }
+      setTimeout(typeLoop, del ? 40 : 75);
+    })();
+
+    const prefixT = "HI, I'M ", nameT = "VISHVA", fullLen = prefixT.length + nameT.length;
+    const pEl = document.getElementById("hero-typed-prefix"), nEl = document.getElementById("hero-typed-name");
+    let hIdx = 0, hDel = false;
+    (function typeHero() {
+      hIdx += hDel ? -1 : 1;
+      pEl.textContent = prefixT.slice(0, Math.min(hIdx, prefixT.length));
+      nEl.textContent = hIdx > prefixT.length ? nameT.slice(0, hIdx - prefixT.length) : "";
+      if (!hDel && hIdx >= fullLen) { hDel = true; return setTimeout(typeHero, 2200); }
+      if (hDel && hIdx <= 0) { hDel = false; return setTimeout(typeHero, 450); }
+      setTimeout(typeHero, hDel ? 65 : 120);
+    })();
+
+    // Neural Canvas
+    const canvas = document.getElementById("neural-canvas"), ctx = canvas.getContext("2d");
+    let particles = [];
+    function resizeCanvas() {
+      canvas.width = canvas.offsetWidth; canvas.height = canvas.offsetHeight;
+      particles = Array.from({ length: Math.min(Math.floor((canvas.width * canvas.height) / 14000), 80) }, () => ({
+        x: Math.random() * canvas.width, y: Math.random() * canvas.height,
+        vx: (Math.random() - 0.5) * 0.55, vy: (Math.random() - 0.5) * 0.55, r: Math.random() * 1.8 + 1
+      }));
+    }
+    (function animN() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i]; p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fillStyle = "rgba(129,140,248,0.65)"; ctx.fill();
+        for (let j = i + 1; j < particles.length; j++) {
+          const p2 = particles[j], d = Math.hypot(p.x - p2.x, p.y - p2.y);
+          if (d < 125) { ctx.beginPath(); ctx.strokeStyle = `rgba(99,102,241,${(1 - d / 125) * 0.28})`; ctx.lineWidth = 0.8; ctx.moveTo(p.x, p.y); ctx.lineTo(p2.x, p2.y); ctx.stroke(); }
+        }
+      }
+      requestAnimationFrame(animN);
+    })();
+    window.addEventListener("resize", resizeCanvas); resizeCanvas();
+
+    // 4-Expression Cutout Renderer + Cursor Blend (Neutral, Happy, Excited, Sad)
+    const MOOD_CANVASES = {};
+    document.querySelectorAll("[data-mood-canvas]").forEach((c) => { MOOD_CANVASES[c.dataset.moodCanvas] = c; });
+
+    function keyBgToCanvas(img, c) {
+      if (!img || !img.naturalWidth || !c) return;
+      const w = img.naturalWidth, h = img.naturalHeight;
+      c.width = w; c.height = h;
+      const cctx = c.getContext("2d");
+      cctx.clearRect(0, 0, w, h);
+      cctx.drawImage(img, 0, 0, w, h);
+      try {
+        const imgData = cctx.getImageData(0, 0, w, h), d = imgData.data;
+        const corners = [[2,2],[w-3,2],[2,Math.floor(h*0.35)],[w-3,Math.floor(h*0.35)]];
+        let bgR=0,bgG=0,bgB=0;
+        corners.forEach(([x,y]) => { const i=(y*w+x)*4; bgR+=d[i]; bgG+=d[i+1]; bgB+=d[i+2]; });
+        bgR/=4; bgG/=4; bgB/=4;
+        const vis = new Uint8Array(w*h), q = new Int32Array(w*h); let head=0,tail=0;
+        const dist = (i) => Math.hypot(d[i]-bgR, d[i+1]-bgG, d[i+2]-bgB);
+        const push = (x,y) => { if(x<0||x>=w||y<0||y>=h)return; const p=y*w+x; if(vis[p])return; vis[p]=1; if(dist(p*4)<32)q[tail++]=p; };
+        for (let x=0;x<w;x++){push(x,0);push(x,1);}
+        for (let y=0;y<Math.floor(h*0.85);y++){push(0,y);push(w-1,y);}
+        while (head<tail) {
+          const p=q[head++], idx=p*4, ds=dist(idx);
+          d[idx+3] = ds<18 ? 0 : Math.round(((ds-18)/14)*255);
+          const x=p%w, y=(p-x)/w; push(x+1,y); push(x-1,y); push(x,y+1); push(x,y-1);
+        }
+        cctx.putImageData(imgData, 0, 0);
+      } catch (_) {}
+    }
+
+    ["neutral", "happy", "excited", "sad"].forEach((mood) => {
+      const img = document.getElementById(`src-${mood}`);
+      const c = MOOD_CANVASES[mood];
+      const onReady = () => keyBgToCanvas(img, c);
+      if (img.complete && img.naturalWidth) onReady();
+      img.addEventListener("load", onReady);
+      img.addEventListener("error", () => {
+        if (img.dataset.fallback && img.getAttribute("src") !== img.dataset.fallback) {
+          img.setAttribute("src", img.dataset.fallback);
+        }
+      });
+    });
+
+    let lockedMood = null;
+    const heroEl = document.getElementById("top");
+    const moodStack = document.getElementById("hero-mood-stack");
+    const backdropName = document.getElementById("hero-backdrop-name");
+    const modeLabel = document.getElementById("mood-mode-label");
+
+    function applyWeights(w) {
+      Object.entries(MOOD_CANVASES).forEach(([m, c]) => {
+        c.style.opacity = String(Math.max(0, Math.min(0.95, (w[m] || 0) * 0.95)));
+      });
+    }
+
+    heroEl.addEventListener("mousemove", (e) => {
+      const r = heroEl.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      const nx = x - 0.5, ny = y - 0.5;
+      moodStack.style.transform = `translate3d(${nx*24}px,${ny*12}px,0) rotateY(${nx*14}deg) rotateX(${-ny*8}deg) scale(1.02)`;
+      backdropName.style.transform = `translateX(calc(-50% + ${-nx*22}px)) translateY(${-ny*10}px)`;
+      if (lockedMood) return;
+      const excited = Math.max(0, (0.5 - x) * 1.4) * Math.max(0, (0.55 - y) * 1.4);
+      const happy   = Math.max(0, (x - 0.5) * 1.4) * Math.max(0, (0.55 - y) * 1.4);
+      const sad     = Math.max(0, (0.5 - x) * 1.2) * Math.max(0, (y - 0.5) * 1.5);
+      const neutral = Math.max(0.25, 1 - (excited + happy + sad) * 1.3);
+      const sum = excited + happy + sad + neutral || 1;
+      applyWeights({ excited: excited/sum, happy: happy/sum, sad: sad/sum, neutral: neutral/sum });
+    });
+
+    heroEl.addEventListener("mouseleave", () => {
+      moodStack.style.transform = "none";
+      backdropName.style.transform = "translateX(-50%) translateY(0)";
+      if (!lockedMood) applyWeights({ neutral: 1 });
+    });
+
+    document.querySelectorAll(".mood-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const m = btn.dataset.mood;
+        lockedMood = lockedMood === m ? null : m;
+        modeLabel.textContent = lockedMood ? `Locked: ${lockedMood.toUpperCase()}` : "Cursor Blend";
+        applyWeights(lockedMood ? { [lockedMood]: 1 } : { neutral: 1 });
+        document.querySelectorAll(".mood-btn").forEach((b) => {
+          const act = b.dataset.mood === lockedMood;
+          b.className = act
+            ? "mood-btn rounded-lg border border-indigo-400/60 bg-indigo-500/20 px-3 py-1 font-mono text-xs text-white"
+            : "mood-btn rounded-lg border border-slate-700 bg-slate-900/80 px-3 py-1 font-mono text-xs text-slate-300";
+        });
+      });
+    });
+    applyWeights({ neutral: 1 });
+
+    // Flip card, Spotlight, Reveal, Skills Rain, Clipboard, Wheel
+    const flipInner = document.getElementById("hero-flip-inner");
+    document.getElementById("hero-flip-card").addEventListener("click", (e) => { if (!e.target.closest("label,input")) flipInner.classList.toggle("is-flipped"); });
+    document.getElementById("photo-upload-input").addEventListener("change", (e) => {
+      const f = e.target.files?.[0]; if (!f) return;
+      const fr = new FileReader(); fr.onload = (ev) => { document.getElementById("vishva-profile-img").src = ev.target.result; }; fr.readAsDataURL(f);
+    });
+    document.querySelectorAll(".spotlight-card").forEach((c) => c.addEventListener("mousemove", (e) => {
+      const r = c.getBoundingClientRect(); c.style.setProperty("--mouse-x", `${e.clientX-r.left}px`); c.style.setProperty("--mouse-y", `${e.clientY-r.top}px`);
+    }));
+    const revObs = new IntersectionObserver((es) => es.forEach((en) => {
+      if (!en.isIntersecting) return; en.target.classList.add("visible");
+      en.target.querySelectorAll(".counter").forEach((ct) => {
+        if (ct.dataset.a) return; ct.dataset.a = "1";
+        const t = +ct.dataset.target, s = t > 1000 ? 2020 : 0, t0 = performance.now();
+        const step = (n) => { const p = Math.min((n-t0)/1100,1); ct.textContent = Math.floor(s+(t-s)*(1-(1-p)**3)); if (p<1) requestAnimationFrame(step); else ct.textContent=t; };
+        requestAnimationFrame(step);
+      });
+    }), { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach((el) => revObs.observe(el));
+
+    const skillItems = document.querySelectorAll(".skill-item");
+    function rainSkills() {
+      let i = 0;
+      skillItems.forEach((el) => {
+        el.classList.remove("rain-drop-in");
+        if (!el.classList.contains("hidden-item")) {
+          el.style.setProperty("--seq-delay", `${(i++ * 0.08).toFixed(2)}s`);
+          void el.offsetWidth; el.classList.add("rain-drop-in");
+        }
+      });
+    }
+    new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) rainSkills(); }, { threshold: 0.3 }).observe(document.getElementById("skills-grid"));
+    document.querySelectorAll(".skill-tab").forEach((tab) => tab.addEventListener("click", () => {
+      const f = tab.dataset.filter;
+      skillItems.forEach((it) => it.classList.toggle("hidden-item", !(f === "all" || it.dataset.category === f)));
+      rainSkills();
+    }));
+
+    const CERTS = [
+      { id: 1, title: "Claude Code in Action", short: "Claude", issuer: "Claude Academy", date: "Dec 2026", cat: "AI & Data", cred: "6a15ed5aa488cb4bdbd536f892ceff15", url: "https://academy.claude.com/verify/6a15ed5aa488cb4bdbd536f892ceff15" },
+      { id: 2, title: "IBM Getting Started with AI", short: "IBM AI", issuer: "IBM", date: "Aug 2026", cat: "AI & Data", cred: "f33ed139-a66f-4a8e-b290-7e445d5ed6b3", url: "https://www.credly.com/badges/f33ed139-a66f-4a8e-b290-7e445d5ed6b3" },
+      { id: 3, title: "Cisco Python Essentials 2", short: "Python 2", issuer: "Cisco", date: "Oct 2026", cat: "Dev", cred: "3b7fd88b-8319-46c1-99dc-ab0e039de923", url: "https://www.credly.com/badges/3b7fd88b-8319-46c1-99dc-ab0e039de923" },
+      { id: 4, title: "Wadhwani Ignite Gold", short: "Ignite", issuer: "Wadhwani", date: "Dec 2026", cat: "Venture", cred: "6b17e6c13249c043810d0f4c", url: "" }
+    ];
+    let idx = 0, curR = 0, tgtR = 0;
+    const rotor = document.getElementById("wheelRotor");
+    function renderWheel() {
+      const step = 360 / CERTS.length;
+      rotor.innerHTML = CERTS.map((c, i) => `<button type="button" class="wheel-node ${i===idx?"is-active":""}" data-a="${i*step}"><span class="node-index">#0${i+1}</span><span class="node-title">${c.short}</span><span class="node-issuer">${c.issuer}</span></button>`).join("");
+      rotor.querySelectorAll(".wheel-node").forEach((n, i) => n.addEventListener("click", () => { idx = i; tgtR = -i * step; syncCard(); }));
+      const c = CERTS[idx];
+      document.getElementById("hubCounter").innerHTML = `0${idx+1}<span>/0${CERTS.length}</span>`;
+      document.getElementById("cardTitle").textContent = c.title; document.getElementById("cardIssuer").textContent = c.issuer;
+      document.getElementById("cardDate").textContent = c.date; document.getElementById("cardCredentialId").textContent = c.cred;
+      document.getElementById("cardArchiveId").textContent = `ARCHIVE // #0${c.id}`;
+      document.getElementById("cardActions").innerHTML = c.url ? `<a href="${c.url}" target="_blank" rel="noopener noreferrer" class="verify-cta">Verify Certificate ↗</a>` : `<div class="record-note">Completion record.</div>`;
+    }
+    function syncCard() { renderWheel(); }
+    document.getElementById("prevBtn").addEventListener("click", () => { idx = (idx - 1 + CERTS.length) % CERTS.length; tgtR += 360 / CERTS.length; syncCard(); });
+    document.getElementById("nextBtn").addEventListener("click", () => { idx = (idx + 1) % CERTS.length; tgtR -= 360 / CERTS.length; syncCard(); });
+    document.getElementById("copyIdBtn").addEventListener("click", async () => {
+      const t = CERTS[idx].cred;
+      try { await navigator.clipboard.writeText(t); } catch (_) {}
+      const toast = document.getElementById("toast"); document.getElementById("toast-text").textContent = "Credential ID copied!";
+      toast.classList.remove("translate-y-6","opacity-0"); setTimeout(() => toast.classList.add("translate-y-6","opacity-0"), 2200);
+    });
+    (function loop() {
+      curR += (tgtR - curR) * 0.14; rotor.style.transform = `rotate(${curR}deg)`;
+      const rad = window.innerWidth <= 980 ? 118 : 148;
+      rotor.querySelectorAll(".wheel-node").forEach((n) => { const a = +n.dataset.a; n.style.transform = `rotate(${a}deg) translate(${rad}px) rotate(${-a-curR}deg)`; });
+      requestAnimationFrame(loop);
+    })();
+    renderWheel();
+  </script>
+</body>
+</html>
