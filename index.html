@@ -229,15 +229,16 @@
     </div>
 
     <!-- 4-Expression Stacked Cutout Layer (Cursor blends Neutral, Happy, Excited, Sad) -->
-    <div id="hero-center-portrait-layer" class="pointer-events-none absolute inset-0 z-10 flex items-end justify-center overflow-hidden" style="perspective: 1200px;">
-      <div class="absolute bottom-8 h-72 w-72 sm:h-[26rem] sm:w-[26rem] rounded-full bg-gradient-to-tr from-indigo-500/25 via-cyan-400/18 to-purple-500/20 blur-3xl"></div>
+<div id="hero-center-portrait-layer" class="pointer-events-none absolute inset-0 z-10 flex items-center justify-center overflow-hidden" style="perspective: 1200px">
+  <div class="absolute bottom-8 h-72 w-72 sm:h-[26rem] sm:w-[26rem] rounded-full bg-gradient-to-tr from-indigo-500/25 via-cyan-400/18 to-purple-500/20 blur-3xl"></div>
 
-      <div id="hero-mood-stack" class="relative h-[72%] sm:h-[80%] w-[min(78vw,460px)]">
-        <canvas data-mood-canvas="neutral" class="hero-portrait-cutout absolute inset-0 h-full w-full object-contain object-bottom opacity-95"></canvas>
-        <canvas data-mood-canvas="happy"   class="hero-portrait-cutout absolute inset-0 h-full w-full object-contain object-bottom opacity-0"></canvas>
-        <canvas data-mood-canvas="excited" class="hero-portrait-cutout absolute inset-0 h-full w-full object-contain object-bottom opacity-0"></canvas>
-        <canvas data-mood-canvas="sad"     class="hero-portrait-cutout absolute inset-0 h-full w-full object-contain object-bottom opacity-0"></canvas>
-      </div>
+  <div id="hero-mood-stack" class="relative h-[430px] sm:h-[520px] lg:h-[560px] w-[min(92vw,560px)]">
+    <canvas data-mood-canvas="neutral" class="hero-portrait-cutout absolute inset-0 h-full w-full object-cover object-[50%_14%] opacity-95"></canvas>
+    <canvas data-mood-canvas="happy"   class="hero-portrait-cutout absolute inset-0 h-full w-full object-cover object-[50%_14%] opacity-0"></canvas>
+    <canvas data-mood-canvas="excited" class="hero-portrait-cutout absolute inset-0 h-full w-full object-cover object-[50%_14%] opacity-0"></canvas>
+    <canvas data-mood-canvas="sad"     class="hero-portrait-cutout absolute inset-0 h-full w-full object-cover object-[50%_14%] opacity-0"></canvas>
+  </div>
+</div>
 
       <div class="hidden">
         <img id="src-neutral" src="./1.png" data-fallback="./WhatsApp Image 2026-12-16 at 7.52.16 PM.jpeg" alt="Neutral" />
