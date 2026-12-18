@@ -101,7 +101,7 @@
       mask-image: linear-gradient(to top, transparent 0%, #000 14%, #000 96%, transparent 100%);
       filter: drop-shadow(0 26px 55px rgba(2, 6, 23, 0.95));
       will-change: opacity;
-      transition: opacity 0.16s ease-out;
+      transition: opacity 0.25s ease-out;
     }
     #hero-mood-stack {
       transform-origin: bottom center;
@@ -127,8 +127,15 @@
     .flip-face-back { position: absolute; inset: 0; transform: rotateY(180deg); }
 
     /* Certifications Wheel */
-    #certifications { --cert-accent: #38bdf8; --cert-glow: rgba(56, 189, 248, 0.24); --cert-soft: rgba(56, 189, 248, 0.12); border-top: 1px solid rgba(30, 41, 59, 0.7); background: radial-gradient(circle at 20% 50%, var(--cert-glow), transparent 45%), #020617; }
-    .cert-sticky-stage { max-width: 72rem; margin: 0 auto; padding: 5rem 1.5rem; }
+    #certifications {
+      scroll-margin-top: 84px;
+      --cert-accent: #38bdf8;
+      --cert-glow: rgba(56, 189, 248, 0.24);
+      --cert-soft: rgba(56, 189, 248, 0.12);
+      border-top: 1px solid rgba(30, 41, 59, 0.7);
+      background: radial-gradient(circle at 20% 50%, var(--cert-glow), transparent 45%), #020617;
+    }
+    .cert-sticky-stage { max-width: 72rem; margin: 0 auto; padding: 6.5rem 1.5rem 5rem; }
     .cert-header { display: flex; flex-direction: column; gap: 1.5rem; justify-content: space-between; margin-bottom: 3rem; }
     @media (min-width: 1024px) { .cert-header { flex-direction: row; align-items: flex-end; } }
     .cert-eyebrow { display: inline-flex; align-items: center; gap: 0.5rem; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--cert-accent); margin-bottom: 0.5rem; }
@@ -140,15 +147,15 @@
     .cat-btn.active { background: var(--cert-soft); border-color: var(--cert-accent); color: #fff; }
     .showcase-grid { display: grid; grid-template-columns: 1fr; gap: 2.5rem; align-items: center; }
     @media (min-width: 1024px) { .showcase-grid { grid-template-columns: 1.1fr 0.9fr; gap: 3.5rem; } }
-    .wheel-wrapper { display: flex; flex-direction: column; align-items: center; }
-    .wheel-stage { position: relative; width: 300px; height: 300px; display: flex; align-items: center; justify-content: center; cursor: grab; user-select: none; touch-action: none; }
+    .wheel-wrapper { display: flex; flex-direction: column; align-items: center; padding-top: 1.5rem; overflow: visible; }
+    .wheel-stage { position: relative; width: 300px; height: 300px; display: flex; align-items: center; justify-content: center; cursor: grab; user-select: none; touch-action: none; overflow: visible; }
     @media (min-width: 981px) { .wheel-stage { width: 390px; height: 390px; } }
     .wheel-ring-outer { position: absolute; inset: 0; border-radius: 9999px; border: 1px dashed rgba(51, 65, 85, 0.7); pointer-events: none; }
     .wheel-ring-track { position: absolute; inset: 38px; border-radius: 9999px; border: 1px solid var(--cert-soft); pointer-events: none; }
     .wheel-pointer { position: absolute; right: -10px; top: 50%; transform: translateY(-50%); display: flex; align-items: center; z-index: 30; pointer-events: none; }
     .wheel-pointer-line { width: 24px; height: 2px; background: linear-gradient(to right, transparent, var(--cert-accent)); }
     .wheel-pointer-triangle { width: 0; height: 0; border-top: 7px solid transparent; border-bottom: 7px solid transparent; border-right: 10px solid var(--cert-accent); }
-    .wheel-rotor { position: relative; width: 100%; height: 100%; border-radius: 9999px; will-change: transform; }
+    .wheel-rotor { position: relative; width: 100%; height: 100%; border-radius: 9999px; will-change: transform; overflow: visible; }
     .wheel-node { position: absolute; top: 50%; left: 50%; width: 112px; margin-left: -56px; margin-top: -28px; padding: 0.45rem 0.6rem; border-radius: 0.75rem; background: rgba(15, 23, 42, 0.92); border: 1px solid rgba(51, 65, 85, 0.85); text-align: left; display: flex; flex-direction: column; cursor: pointer; }
     .wheel-node.is-active { border-color: var(--cert-accent); box-shadow: 0 0 24px -4px var(--cert-glow); z-index: 25; }
     .node-index { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; font-weight: 700; color: var(--cert-accent); }
@@ -228,24 +235,23 @@
       </div>
     </div>
 
-    <!-- 4-Expression Stacked Cutout Layer (Cursor blends Neutral, Happy, Excited, Sad) -->
-<div id="hero-center-portrait-layer" class="pointer-events-none absolute inset-0 z-10 flex items-center justify-center overflow-hidden" style="perspective: 1200px">
-  <div class="absolute bottom-8 h-72 w-72 sm:h-[26rem] sm:w-[26rem] rounded-full bg-gradient-to-tr from-indigo-500/25 via-cyan-400/18 to-purple-500/20 blur-3xl"></div>
+    <!-- 4-Expression Stacked Cutout Layer -->
+    <div id="hero-center-portrait-layer" class="pointer-events-none absolute inset-0 z-10 flex items-center justify-center overflow-hidden" style="perspective: 1200px">
+      <div class="absolute bottom-8 h-72 w-72 sm:h-[26rem] sm:w-[26rem] rounded-full bg-gradient-to-tr from-indigo-500/25 via-cyan-400/18 to-purple-500/20 blur-3xl"></div>
 
-  <div id="hero-mood-stack" class="relative h-[430px] sm:h-[520px] lg:h-[560px] w-[min(92vw,560px)]">
-    <canvas data-mood-canvas="neutral" class="hero-portrait-cutout absolute inset-0 h-full w-full object-cover object-[50%_14%] opacity-95"></canvas>
-    <canvas data-mood-canvas="happy"   class="hero-portrait-cutout absolute inset-0 h-full w-full object-cover object-[50%_14%] opacity-0"></canvas>
-    <canvas data-mood-canvas="excited" class="hero-portrait-cutout absolute inset-0 h-full w-full object-cover object-[50%_14%] opacity-0"></canvas>
-    <canvas data-mood-canvas="sad"     class="hero-portrait-cutout absolute inset-0 h-full w-full object-cover object-[50%_14%] opacity-0"></canvas>
-  </div>
-</div>
-
-      <div class="hidden">
-        <img id="src-neutral" src="./1.png" data-fallback="./WhatsApp Image 2026-12-16 at 7.52.16 PM.jpeg" alt="Neutral" />
-        <img id="src-happy"   src="./2.png" data-fallback="./WhatsApp Image 2026-12-16 at 7.52.16 PM.jpeg" alt="Happy" />
-        <img id="src-excited" src="./3.png" data-fallback="./WhatsApp Image 2026-12-16 at 7.52.16 PM.jpeg" alt="Excited" />
-        <img id="src-sad"     src="./4.png" data-fallback="./WhatsApp Image 2026-12-16 at 7.52.16 PM.jpeg" alt="Sad" />
+      <div id="hero-mood-stack" class="relative h-[430px] sm:h-[520px] lg:h-[560px] w-[min(92vw,560px)]">
+        <canvas data-mood-canvas="neutral" class="hero-portrait-cutout absolute inset-0 h-full w-full object-cover object-[50%_14%] opacity-95"></canvas>
+        <canvas data-mood-canvas="happy"   class="hero-portrait-cutout absolute inset-0 h-full w-full object-cover object-[50%_14%] opacity-0"></canvas>
+        <canvas data-mood-canvas="excited" class="hero-portrait-cutout absolute inset-0 h-full w-full object-cover object-[50%_14%] opacity-0"></canvas>
+        <canvas data-mood-canvas="sad"     class="hero-portrait-cutout absolute inset-0 h-full w-full object-cover object-[50%_14%] opacity-0"></canvas>
       </div>
+    </div>
+
+    <div class="hidden">
+      <img id="src-neutral" src="./1.png" data-fallback="./WhatsApp Image 2026-12-16 at 7.52.16 PM.jpeg" alt="Neutral" />
+      <img id="src-happy"   src="./2.png" data-fallback="./WhatsApp Image 2026-12-16 at 7.52.16 PM.jpeg" alt="Happy" />
+      <img id="src-excited" src="./3.png" data-fallback="./WhatsApp Image 2026-12-16 at 7.52.16 PM.jpeg" alt="Excited" />
+      <img id="src-sad"     src="./4.png" data-fallback="./WhatsApp Image 2026-12-16 at 7.52.16 PM.jpeg" alt="Sad" />
     </div>
 
     <div class="pointer-events-none absolute inset-x-0 bottom-0 z-[15] h-28 bg-gradient-to-t from-void to-transparent"></div>
@@ -303,17 +309,15 @@
                 </div>
                 <div class="mt-3 flex justify-between text-[11px] font-mono text-slate-400"><span>Tap to flip</span><span class="text-cyan-400">Flip ↻</span></div>
               </div>
-              <div class="flip-face flip-face-back spotlight-card rounded-2xl p-4 shadow-2xl bg-slate-900/95 h-auto">
+
+              <div class="flip-face flip-face-back spotlight-card rounded-2xl p-4 shadow-2xl bg-slate-900/95">
                 <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
                   <span class="font-mono text-[11px] text-slate-200">profile.portrait</span>
                   <label for="photo-upload-input" onclick="event.stopPropagation();" class="cursor-pointer rounded-md border border-slate-700 bg-slate-800 px-2 py-0.5 font-mono text-[10px]">Choose Photo</label>
                   <input id="photo-upload-input" type="file" accept="image/*" class="hidden" onclick="event.stopPropagation();" />
                 </div>
-                <div class="my-2.5 flex max-h-[340px] w-full items-start justify-center overflow-hidden rounded-xl border border-slate-700/80 bg-[#0d1117]">
-  <img id="vishva-profile-img" src="./1.png" alt="Vishva Patel" class="h-auto w-full object-contain object-top" />
-</div>
-</div>
-</div>
+                <div class="my-2.5 aspect-square w-full overflow-hidden rounded-xl border border-slate-700/80 bg-[#0d1117]">
+                  <img id="vishva-profile-img" src="./1.png" alt="Vishva Patel" class="h-full w-full object-cover object-top" />
                 </div>
               </div>
             </div>
@@ -434,7 +438,6 @@
   </div>
 
   <script>
-    // Typing Role & Backdrop
     const roles = ["AIML & Data Science Undergrad", "Winter Intern @ GUIITAR Council", "Core CSE & DSA Enthusiast"];
     let rIdx = 0, cIdx = 0, del = false;
     const typedEl = document.getElementById("typed-role");
@@ -458,7 +461,6 @@
       setTimeout(typeHero, hDel ? 65 : 120);
     })();
 
-    // Neural Canvas
     const canvas = document.getElementById("neural-canvas"), ctx = canvas.getContext("2d");
     let particles = [];
     function resizeCanvas() {
@@ -484,7 +486,6 @@
     })();
     window.addEventListener("resize", resizeCanvas); resizeCanvas();
 
-    // 4-Expression Cutout Renderer + Cursor Blend (Neutral, Happy, Excited, Sad)
     const MOOD_CANVASES = {};
     document.querySelectorAll("[data-mood-canvas]").forEach((c) => { MOOD_CANVASES[c.dataset.moodCanvas] = c; });
 
@@ -577,7 +578,15 @@
     });
     applyWeights({ neutral: 1 });
 
-    // Flip card, Spotlight, Reveal, Skills Rain, Clipboard, Wheel
+    const autoMoods = ["neutral", "happy", "excited", "sad"];
+    let autoMoodIdx = 0;
+    setInterval(() => {
+      if (!lockedMood) {
+        autoMoodIdx = (autoMoodIdx + 1) % autoMoods.length;
+        applyWeights({ [autoMoods[autoMoodIdx]]: 1 });
+      }
+    }, 3200);
+
     const flipInner = document.getElementById("hero-flip-inner");
     document.getElementById("hero-flip-card").addEventListener("click", (e) => { if (!e.target.closest("label,input")) flipInner.classList.toggle("is-flipped"); });
     document.getElementById("photo-upload-input").addEventListener("change", (e) => {
